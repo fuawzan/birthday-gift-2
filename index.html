@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  background: #fff0f5;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+/* LOCK SCREEN */
+#lock {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: #ffcad4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+input {
+  padding: 12px;
+  border-radius: 20px;
+  border: none;
+  width: 200px;
+  text-align: center;
+}
+
+button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: none;
+  background: white;
+  cursor: pointer;
+}
+
+/* MAIN */
+#main {
+  display: none;
+  text-align: center;
+  padding-top: 40px;
+}
+
+/* TITLE */
+.title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 42px;
+  color: #ff4d6d;
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeIn 2s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* ENVELOPE */
+.envelope {
+  width: 260px;
+  height: 170px;
+  background: #ff8fab;
+  margin: 120px auto;
+  border-radius: 12px;
+  position: relative;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.envelope:hover {
+  transform: scale(1.03);
+}
+
+.flap {
+  position: absolute;
+  top: -85px;
+  border-left: 130px solid transparent;
+  border-right: 130px solid transparent;
+  border-bottom: 85px solid #ff5d8f;
+  transform-origin: bottom;
+  transition: 0.6s;
+}
+
+.letter {
+  position: absolute;
+  width: 90%;
+  height: 170px;
+  background: white;
+  top: 10px;
+  left: 5%;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 13px;
+  opacity: 0;
+  transition: 0.6s;
+  overflow-y: auto;
+}
+
+.open .flap {
+  transform: rotateX(180deg);
+}
+
+.open .letter {
+  top: -190px;
+  opacity: 1;
+}
+
+/* TYPING */
+#text {
+  white-space: pre-wrap;
+}
+
+/* ROSE */
+.rose {
+  margin-top: -40px;
+  transform: scale(0);
+  animation: bloom 2s forwards 1s;
+}
+
+@keyframes bloom {
+  to { transform: scale(1); }
+}
+
+/* HEART FLOAT */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 18px;
+  color: #ff4d6d;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- LOCK -->
+<div id="lock">
+  <h3>Enter Password 💌</h3>
+  <input type="password" id="pass">
+  <button onclick="unlock()">Open</button>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+
+<div class="title">Happy Birthday Imko 💖</div>
+
+<div class="envelope" onclick="this.classList.toggle('open')">
+  <div class="flap"></div>
+  <div class="letter">
+    <div id="text"></div>
+  </div>
+</div>
+
+<!-- ROSE -->
+<div class="rose">
+<svg width="120" height="120" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="20" fill="#ff4d6d"/>
+  <ellipse cx="100" cy="60" rx="25" ry="35" fill="#ff758f"/>
+  <ellipse cx="140" cy="100" rx="25" ry="35" fill="#ff758f"/>
+  <ellipse cx="60" cy="100" rx="25" ry="35" fill="#ff758f"/>
+</svg>
+</div>
+
+</div>
+
+<script>
+const message = `HAPPY 17TH BIRTHDAY MY LOVE 💖
+
+i cant believe that you're turning 17...
+you’ve been my light in dark moments,
+you taught me patience and helped me grow.
+
+i hope today reminds you how special you are.
+
+Happy birthday my princess ❤️`;
+
+function unlock() {
+  if (pass.value === "bobbo") {
+    lock.style.display = "none";
+    main.style.display = "block";
+    type();
+  } else {
+    alert("wrong password 💔");
+  }
+}
+
+function type() {
+  let i = 0;
+  function t() {
+    if (i < message.length) {
+      document.getElementById("text").innerHTML += message[i];
+      i++;
+      setTimeout(t, 25);
+    }
+  }
+  t();
+}
+
+/* floating hearts */
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤";
+  h.style.left = Math.random()*100 + "vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},800);
+</script>
+
+</body>
+</html>
